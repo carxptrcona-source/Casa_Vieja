@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Vieja · Restaurante y Paradero · La Ceja, Antioquia</title>
+<meta name="description" content="Casa Vieja — El bar restaurante del Oriente Antioqueño. Licores, cervezas, música en vivo y el mejor ambiente entre La Ceja y Rionegro. Abierto hasta la 1 a.m.">
+<meta name="theme-color" content="#060504">
+<meta property="og:title" content="Casa Vieja · Restaurante y Paradero">
+<meta property="og:description" content="La casa de siempre, el ambiente de hoy. Entre La Ceja y Rionegro, Antioquia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   VARIABLES
+===================================================== */
+:root {
+  --bg0: #060504;
+  --bg1: #0E0B08;
+  --bg2: #171210;
+  --bg3: #201A14;
+  --bg4: #2A2218;
+  --amber: #E8A020;
+  --amber-l: #F5C04A;
+  --amber-d: #8A5F0E;
+  --violet: #8B35CC;
+  --violet-l: #B268E8;
+  --pink: #C8407A;
+  --green: #22C55E;
+  --text-w: #F0EDE8;
+  --text-m: #948F8A;
+  --text-d: #4A4642;
+  --border: rgba(240,237,232,0.07);
+  --border-a: rgba(232,160,32,0.2);
+  --border-v: rgba(139,53,204,0.25);
+  --r: 10px;
+  --rlg: 18px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+/* =====================================================
+   RESET & BASE
+===================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg0); color: var(--text-w); line-height: 1.65; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+img { max-width: 100%; display: block; }
+
+/* =====================================================
+   TYPOGRAPHY
+===================================================== */
+h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.08; }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+h3 { font-size: 1.15rem; font-weight: 700; }
+.eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.8rem;
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 7rem 0; }
+.sec-head { margin-bottom: 3rem; }
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+.btn-primary {
+  display: inline-block;
+  background: var(--amber);
+  color: #0A0705;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+  padding: 0.8rem 1.9rem;
+  border-radius: 100px;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--amber-l); transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--text-w);
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 0.8rem 1.9rem;
+  border-radius: 100px;
+  border: 0.5px solid rgba(240,237,232,0.22);
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-secondary:hover { border-color: rgba(240,237,232,0.45); background: rgba(240,237,232,0.04); }
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.4rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.4s, padding 0.35s, border-color 0.4s;
+  border-bottom: 0.5px solid transparent;
+}
+#nav.scrolled {
+  background: rgba(6,5,4,0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 0.9rem 2rem;
+  border-color: var(--border-a);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1;
+}
+.nav-logo small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-d);
+  margin-top: 2px;
+}
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a { font-size: 0.82rem; color: var(--text-m); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text-w); }
+.nav-wa {
+  display: flex; align-items: center; gap: 0.45rem;
+  background: #1a5c2f;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  transition: background 0.2s;
+}
+.nav-wa:hover { background: #238040; }
+.nav-wa svg { width: 15px; height: 15px; fill: #fff; flex-shrink: 0; }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 5px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text-w); transition: 0.3s; border-radius: 2px; }
+
+/* Mobile nav overlay */
+#mobile-menu {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(6,5,4,0.97);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+#mobile-menu.open { display: flex; }
+#mobile-menu a { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--text-w); transition: color 0.2s; }
+#mobile-menu a:hover { color: var(--amber); }
+.close-mobile {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  font-size: 1.5rem; color: var(--text-m); padding: 0.5rem;
+}
+
+@media (max-width: 820px) {
+  .nav-links, .nav-wa { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+#particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(139,53,204,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 75% 25%, rgba(200,64,122,0.12) 0%, transparent 60%),
+    linear-gradient(to bottom, rgba(6,5,4,0.3) 0%, rgba(6,5,4,0.8) 100%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 720px; padding: 0 1.5rem; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--amber);
+  border: 0.5px solid var(--border-a);
+  padding: 0.45rem 1.1rem;
+  border-radius: 100px;
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(8px);
+  background: rgba(232,160,32,0.07);
+}
+.hero-badge .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse-g 2s ease-in-out infinite; }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 900;
+  line-height: 0.92;
+  color: var(--text-w);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 80px rgba(232,160,32,0.25);
+}
+.hero-title em { font-style: italic; color: var(--amber); }
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--text-m);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.3px;
+}
+.hero-tagline {
+  font-size: clamp(0.88rem, 2vw, 1.05rem);
+  font-weight: 300;
+  color: var(--text-m);
+  margin-bottom: 2.8rem;
+  letter-spacing: 0.5px;
+}
+.hero-ctas { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  color: var(--text-d); font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+.scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--text-d), transparent); }
+
+@keyframes pulse-g { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.55;transform:scale(1.4)} }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+
+/* =====================================================
+   NOSOTROS
+===================================================== */
+#nosotros { padding: 8rem 0; }
+.nosotros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.visual-wrap { position: relative; height: 440px; }
+.visual-card {
+  width: 100%; height: 100%;
+  border-radius: var(--rlg);
+  overflow: hidden;
+  position: relative;
+  border: 0.5px solid var(--border);
+}
+.visual-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--bg3) 0%, var(--bg2) 40%, rgba(139,53,204,0.18) 100%);
+}
+.disco-container { position: absolute; inset: 0; overflow: hidden; }
+.disco-spot {
+  position: absolute; border-radius: 50%;
+  animation: disco-drift 5s ease-in-out infinite alternate;
+}
+@keyframes disco-drift { 0%{transform:translateY(0) scale(1);opacity:.55} 100%{transform:translateY(-20px) scale(1.15);opacity:.85} }
+.visual-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 2;
+}
+.visual-monogram {
+  font-family: 'Playfair Display', serif;
+  font-size: 7rem; font-weight: 900;
+  color: rgba(232,160,32,0.12); line-height: 1; user-select: none;
+}
+.visual-label {
+  font-size: 9px; letter-spacing: 3.5px; text-transform: uppercase;
+  color: rgba(232,160,32,0.28); margin-top: 0.4rem;
+}
+.nosotros-badge {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  background: var(--bg3);
+  border: 0.5px solid var(--border-a);
+  border-radius: var(--r);
+  padding: 1.2rem 1.5rem;
+  text-align: center;
+  min-width: 100px;
+  box-shadow: var(--shadow);
+}
+.nosotros-badge .stars { font-size: 0.9rem; color: var(--amber); letter-spacing: 1px; }
+.nosotros-badge .rating { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--amber); line-height: 1.1; }
+.nosotros-badge .label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-d); margin-top: 0.2rem; }
+
+.divider { width: 36px; height: 2px; background: var(--amber); margin: 1.5rem 0; }
+.nosotros-text p { color: var(--text-m); line-height: 1.85; margin-bottom: 1.2rem; font-size: 0.95rem; }
+.nosotros-text p strong { color: var(--text-w); font-weight: 500; }
+.feature-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+.tag {
+  font-size: 0.73rem; padding: 0.35rem 0.85rem;
+  border-radius: 100px; border: 0.5px solid var(--border);
+  color: var(--text-m); white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .nosotros-grid { grid-template-columns: 1fr; }
+  .visual-wrap { height: 300px; margin-bottom: 2.5rem; }
+  .nosotros-badge { right: 0.5rem; }
+}
+
+/* =====================================================
+   ESPECIAL
+===================================================== */
+#especial { padding: 0 0 4rem; }
+.especial-wrap {
+  background: linear-gradient(135deg, rgba(139,53,204,0.12) 0%, rgba(232,160,32,0.08) 100%);
+  border: 0.5px solid var(--border-a);
+  border-radius: var(--rlg);
+  padding: 2.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  position: relative; overflow: hidden;
+}
+.especial-wrap::after {
+  content: '';
+  position: absolute; top: -40%; right: -5%;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(232,160,32,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.especial-left .eyebrow { margin-bottom: 0.4rem; }
+.especial-left h3 { font-family: 'Playfair Display', serif; font-size: 1.9rem; margin-bottom: 0.5rem; }
+.especial-left p { color: var(--text-m); font-size: 0.9rem; max-width: 380px; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 1rem; font-size: 0.78rem; color: var(--text-m);
+}
+.live-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse-g 2s ease-in-out infinite; }
+.especial-right { text-align: right; flex-shrink: 0; }
+.especial-price { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--amber); line-height: 1; }
+.especial-price-label { font-size: 0.72rem; color: var(--text-d); letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem; }
+
+@media (max-width: 640px) {
+  .especial-wrap { flex-direction: column; padding: 1.8rem 1.5rem; text-align: center; }
+  .especial-right { text-align: center; }
+  .live-pill { justify-content: center; }
+}
+
+/* =====================================================
+   MENÚ
+===================================================== */
+#menu { padding: 7rem 0; }
+.menu-header-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.menu-carry-note { font-size: 0.75rem; color: var(--text-d); max-width: 240px; text-align: right; }
+.menu-tabs {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.tab {
+  font-size: 0.78rem; font-weight: 500;
+  padding: 0.48rem 1.1rem;
+  border-radius: 100px;
+  border: 0.5px solid var(--border);
+  color: var(--text-m);
+  transition: all 0.18s;
+}
+.tab:hover { border-color: var(--border-a); color: var(--text-w); }
+.tab.active { background: var(--amber); color: #0A0705; border-color: transparent; font-weight: 600; }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.75rem;
+}
+.menu-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.1rem 1.2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  transition: border-color 0.18s, background 0.18s, transform 0.15s;
+  animation: fadein 0.3s ease;
+}
+.menu-card:hover { border-color: var(--border-a); background: var(--bg3); transform: translateY(-2px); }
+@keyframes fadein { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)} }
+.mc-name { font-size: 0.88rem; font-weight: 500; color: var(--text-w); margin-bottom: 0.18rem; }
+.mc-sub { font-size: 0.72rem; color: var(--text-d); }
+.mc-prices { text-align: right; flex-shrink: 0; }
+.mc-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--amber); white-space: nowrap; }
+.mc-carry { font-size: 0.68rem; color: var(--text-d); margin-top: 1px; }
+.menu-count { font-size: 0.78rem; color: var(--text-d); margin-top: 1.25rem; }
+.menu-note {
+  margin-top: 1.8rem;
+  padding: 1rem 1.3rem;
+  background: var(--bg2);
+  border-radius: var(--r);
+  border-left: 2px solid var(--amber);
+  font-size: 0.82rem; color: var(--text-m);
+}
+
+/* =====================================================
+   AMBIENTE
+===================================================== */
+#ambiente { padding: 7rem 0; }
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.7rem;
+}
+.gal-cell { border-radius: var(--r); overflow: hidden; position: relative; }
+.gal-cell:nth-child(1) { grid-column: span 7; min-height: 400px; }
+.gal-cell:nth-child(2) { grid-column: span 5; min-height: 195px; }
+.gal-cell:nth-child(3) { grid-column: span 5; min-height: 195px; }
+.gal-cell:nth-child(4) { grid-column: span 4; min-height: 200px; }
+.gal-cell:nth-child(5) { grid-column: span 4; min-height: 200px; }
+.gal-cell:nth-child(6) { grid-column: span 4; min-height: 200px; }
+.gal-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.45s ease;
+}
+.gal-cell:hover .gal-bg { transform: scale(1.06); }
+/* CSS art — represents the bar atmosphere from the photos */
+.gb1 { background: linear-gradient(160deg, #140820 0%, #2A1040 30%, #0D1030 60%, #180818 100%); }
+.gb2 { background: linear-gradient(145deg, #0A1020 0%, #162040 45%, rgba(139,53,204,0.7) 100%); }
+.gb3 { background: linear-gradient(145deg, #1C080C 0%, #380E1A 45%, rgba(200,64,122,0.8) 100%); }
+.gb4 { background: linear-gradient(160deg, #180F00 0%, #352000 50%, rgba(232,160,32,0.75) 100%); }
+.gb5 { background: linear-gradient(145deg, #080F12 0%, #121E28 50%, rgba(30,90,150,0.8) 100%); }
+.gb6 { background: linear-gradient(145deg, #100E18 0%, #201830 55%, rgba(139,53,204,0.85) 100%); }
+/* Disco lights overlay */
+.gal-cell::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(232,160,32,0.45) 0%, transparent 13%),
+    radial-gradient(circle at 68% 62%, rgba(200,64,122,0.38) 0%, transparent 11%),
+    radial-gradient(circle at 42% 78%, rgba(139,53,204,0.40) 0%, transparent 9%),
+    radial-gradient(circle at 82% 18%, rgba(232,160,32,0.28) 0%, transparent 7%),
+    radial-gradient(circle at 12% 68%, rgba(50,140,220,0.30) 0%, transparent 8%);
+}
+.gal-label {
+  position: absolute; bottom: 0.8rem; left: 0.8rem; z-index: 2;
+  font-size: 9px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+  padding: 0.25rem 0.6rem; border-radius: 100px;
+}
+.gal-center-text {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 5.5rem; font-weight: 900;
+  color: rgba(232,160,32,0.1); user-select: none; pointer-events: none;
+}
+.gal-add-note { margin-top: 1.2rem; text-align: center; font-size: 0.75rem; color: var(--text-d); }
+
+@media (max-width: 768px) {
+  .gal-grid { grid-template-columns: repeat(2,1fr); }
+  .gal-cell:nth-child(1) { grid-column: span 2; min-height: 240px; }
+  .gal-cell:nth-child(n) { grid-column: span 1; min-height: 160px; }
+}
+
+/* =====================================================
+   RULETA
+===================================================== */
+#ruleta { padding: 7rem 0; text-align: center; }
+.ruleta-wrap { max-width: 480px; margin: 0 auto; }
+.ruleta-wheel-area {
+  position: relative;
+  width: 300px; height: 300px;
+  margin: 2.5rem auto 1.5rem;
+}
+.ruleta-pointer {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 24px solid var(--amber);
+  z-index: 10;
+  filter: drop-shadow(0 2px 8px rgba(232,160,32,0.6));
+}
+#ruletaCanvas {
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border-a), 0 0 50px rgba(139,53,204,0.2);
+}
+.ruleta-hub {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--bg0);
+  border: 1.5px solid var(--border-a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  z-index: 10;
+}
+.btn-spin {
+  background: var(--violet);
+  color: #fff;
+  font-size: 1rem; font-weight: 600;
+  padding: 0.9rem 2.8rem;
+  border-radius: 100px;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  transition: background 0.2s, transform 0.12s;
+}
+.btn-spin:hover { background: var(--violet-l); transform: scale(1.03); }
+.btn-spin:active { transform: scale(0.97); }
+.btn-spin:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.ruleta-result-area {
+  min-height: 90px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1.5rem;
+}
+.result-card {
+  display: none;
+  background: var(--bg2);
+  border: 0.5px solid var(--border-a);
+  border-radius: var(--r);
+  padding: 1.3rem 2rem;
+  animation: fadein 0.4s ease;
+  max-width: 340px;
+}
+.result-card.show { display: block; }
+.result-name { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--amber); margin-bottom: 0.3rem; }
+.result-desc { font-size: 0.85rem; color: var(--text-m); line-height: 1.6; }
+.ruleta-hint { font-size: 0.8rem; color: var(--text-d); margin-top: 1.5rem; }
+
+/* =====================================================
+   LOS DE SIEMPRE
+===================================================== */
+#siempre { padding: 7rem 0; }
+.siempre-inner {
+  background: linear-gradient(135deg, var(--bg2) 0%, rgba(139,53,204,0.07) 100%);
+  border: 0.5px solid var(--border-v);
+  border-radius: var(--rlg);
+  padding: 4rem 4.5rem;
+  position: relative; overflow: hidden;
+}
+.siempre-inner::before {
+  content: '"';
+  position: absolute; top: -2rem; left: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 16rem; font-weight: 900;
+  color: rgba(139,53,204,0.06); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+.siempre-inner::after {
+  content: '';
+  position: absolute; bottom: -5%; right: -5%;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(200,64,122,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.siempre-text { max-width: 640px; position: relative; z-index: 1; }
+.siempre-text h2 { margin-bottom: 1.3rem; font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.siempre-text p { color: var(--text-m); line-height: 1.88; margin-bottom: 1.1rem; font-size: 1rem; }
+.siempre-text em { font-style: italic; color: var(--text-w); }
+.secret-box {
+  display: inline-block;
+  margin-top: 2rem;
+  background: rgba(232,160,32,0.07);
+  border: 1px dashed var(--amber-d);
+  border-radius: var(--r);
+  padding: 1.2rem 1.6rem;
+}
+.secret-box p { color: var(--amber); font-size: 0.88rem; font-weight: 500; margin: 0; line-height: 1.5; }
+.siempre-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.tag-v {
+  font-size: 0.72rem; padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  border: 0.5px solid rgba(139,53,204,0.3);
+  color: var(--violet-l);
+}
+
+@media (max-width: 640px) {
+  .siempre-inner { padding: 2.2rem 1.8rem; }
+}
+
+/* =====================================================
+   RESEÑAS
+===================================================== */
+#resenas { padding: 7rem 0; }
+.resenas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 1rem; }
+.resena-card {
+  background: var(--bg2); border: 0.5px solid var(--border);
+  border-radius: var(--r); padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+.resena-card:hover { border-color: var(--border-a); }
+.resena-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+}
+.resena-name { font-size: 0.88rem; font-weight: 500; }
+.resena-meta { font-size: 0.7rem; color: var(--text-d); margin-top: 1px; }
+.stars { color: var(--amber); font-size: 0.88rem; letter-spacing: 1.5px; margin-bottom: 0.75rem; }
+.resena-body { font-size: 0.85rem; color: var(--text-m); line-height: 1.7; }
+.resena-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+.rtag { font-size: 0.65rem; background: var(--bg3); color: var(--text-d); padding: 0.2rem 0.55rem; border-radius: 100px; }
+.resenas-cta { margin-top: 2rem; text-align: center; }
+
+/* =====================================================
+   LLEGAR
+===================================================== */
+#llegar { padding: 7rem 0; }
+.llegar-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3.5rem; align-items: start; }
+.info-block { margin-bottom: 1.6rem; display: flex; gap: 1rem; align-items: flex-start; }
+.info-icon {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--bg3); border: 0.5px solid var(--border-a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.info-label { font-size: 0.78rem; font-weight: 500; color: var(--text-w); margin-bottom: 0.2rem; }
+.info-val { font-size: 0.8rem; color: var(--text-m); line-height: 1.55; }
+.info-val a { color: var(--amber); }
+.rutas { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+.ruta-card {
+  flex: 1; background: var(--bg2); border: 0.5px solid var(--border);
+  border-radius: var(--r); padding: 0.9rem; text-align: center;
+}
+.ruta-city { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--text-d); }
+.ruta-time { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--amber); line-height: 1.1; }
+.ruta-unit { font-size: 0.68rem; color: var(--text-d); }
+.mapa-wrap { border-radius: var(--rlg); overflow: hidden; border: 0.5px solid var(--border); }
+.mapa-wrap iframe { width: 100%; height: 400px; border: none; display: block; filter: brightness(0.8) contrast(1.1) saturate(0.9); }
+
+@media (max-width: 820px) {
+  .llegar-grid { grid-template-columns: 1fr; }
+  .mapa-wrap { margin-top: 0.5rem; }
+  .mapa-wrap iframe { height: 300px; }
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer {
+  border-top: 0.5px solid var(--border);
+  padding: 4.5rem 0 2rem;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.foot-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--amber); font-weight: 700; margin-bottom: 0.25rem; }
+.foot-logo-sub { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-d); margin-bottom: 1rem; }
+.foot-about { font-size: 0.83rem; color: var(--text-m); line-height: 1.75; max-width: 280px; }
+.foot-col h4 { font-size: 9px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-d); margin-bottom: 1.1rem; }
+.foot-col ul { list-style: none; }
+.foot-col ul li { margin-bottom: 0.65rem; }
+.foot-col ul li a { font-size: 0.82rem; color: var(--text-m); transition: color 0.2s; }
+.foot-col ul li a:hover { color: var(--amber); }
+.foot-bottom {
+  padding-top: 2rem; border-top: 0.5px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.foot-cr { font-size: 0.72rem; color: var(--text-d); }
+.socials { display: flex; gap: 0.65rem; }
+.soc {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 600; color: var(--text-m);
+  transition: border-color 0.2s, color 0.2s;
+}
+.soc:hover { border-color: var(--border-a); color: var(--amber); }
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .foot-bottom { flex-direction: column; gap: 1.2rem; text-align: center; }
+}
+
+/* =====================================================
+   WHATSAPP FLOTANTE
+===================================================== */
+#wa-btn {
+  position: fixed; bottom: 1.75rem; right: 1.75rem;
+  z-index: 900;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.38);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(37,211,102,0.55); }
+#wa-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+/* =====================================================
+   PRINT STYLES
+===================================================== */
+@media print {
+  #nav, #hero, #especial, #ambiente, #ruleta, #siempre, #resenas, footer, #wa-btn { display: none; }
+  #nosotros, #llegar { padding: 2rem 0; }
+  #menu { padding: 1rem 0; }
+  .menu-tabs { display: none; }
+  body { background: #fff; color: #000; }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, .reveal { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Casa Vieja <small>Restaurante y Paradero</small></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#ruleta">La Ruleta</a></li>
+    <li><a href="#siempre">Los de Siempre</a></li>
+    <li><a href="#llegar">Llegar</a></li>
+  </ul>
+  <a href="https://wa.me/573XXXXXXXXX?text=Hola!%20vi%20la%20página%20de%20Casa%20Vieja%20y%20quiero%20más%20info" target="_blank" class="nav-wa">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  <button class="hamburger" onclick="openMobile()" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu">
+  <button class="close-mobile" onclick="closeMobile()">✕</button>
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="#menu" onclick="closeMobile()">Menú</a>
+  <a href="#ruleta" onclick="closeMobile()">La Ruleta</a>
+  <a href="#siempre" onclick="closeMobile()">Los de Siempre</a>
+  <a href="#llegar" onclick="closeMobile()">Llegar</a>
+  <a href="https://wa.me/573XXXXXXXXX" target="_blank" style="color:#25D366">WhatsApp</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Abierto hoy · Cierra 1:00 a.m.
+    </div>
+    <h1 class="hero-title"><em>Casa</em><br>Vieja</h1>
+    <p class="hero-sub">Restaurante y Paradero</p>
+    <p class="hero-tagline">Donde la noche del Oriente Antioqueño sabe diferente</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">Ver Menú</a>
+      <a href="https://wa.me/573XXXXXXXXX?text=Hola!%20quiero%20reservar%20en%20Casa%20Vieja" target="_blank" class="btn-secondary">Reservar Mesa</a>
+      <a href="#llegar" class="btn-secondary">Cómo Llegar</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Explorar</span>
+  </div>
+</section>
+
+<!-- ========== NOSOTROS ========== -->
+<section id="nosotros" class="reveal">
+  <div class="container">
+    <div class="nosotros-grid">
+      <div class="visual-wrap">
+        <div class="visual-card">
+          <div class="visual-bg"></div>
+          <div class="disco-container" id="disco-spots"></div>
+          <div class="visual-text">
+            <div class="visual-monogram">CV</div>
+            <div class="visual-label">Oriente Antioqueño</div>
+          </div>
+        </div>
+        <div class="nosotros-badge">
+          <div class="stars">★★★★★</div>
+          <div class="rating">4.6</div>
+          <div class="label">Google Maps</div>
+        </div>
+      </div>
+      <div class="nosotros-text">
+        <span class="eyebrow">Nuestra historia</span>
+        <h2>Una casa con<br>historia propia</h2>
+        <div class="divider"></div>
+        <p><strong>Casa Vieja no es un nombre al azar.</strong> Es lo que somos: una casa de verdad, con su corredor, sus columnas y sus años. En esa curva entre La Ceja y Rionegro donde el camino sabe que ya llegaste, abrimos las puertas para que el que pasa se quede un rato.</p>
+        <p>Somos un <strong>restaurante y paradero del Oriente Antioqueño</strong> que recibe a los de toda la vida con el mismo gusto que a los que llegan por primera vez. La fachada es de siempre. Adentro, las noches tienen una energía que no se encuentra en cualquier lado.</p>
+        <p>Buena música, licores de calidad, <strong>cantantes en vivo</strong> y esa calidez paisa que no necesita explicación.</p>
+        <div class="feature-tags">
+          <span class="tag">🎵 Música en vivo</span>
+          <span class="tag">🍺 Selección de cervezas</span>
+          <span class="tag">🥃 Licores premium</span>
+          <span class="tag">✨ Ambiente LED</span>
+          <span class="tag">🏘 Tradición paisa</span>
+          <span class="tag">🪑 Servicio a la mesa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESPECIAL ========== -->
+<section id="especial" class="reveal">
+  <div class="container">
+    <div class="especial-wrap">
+      <div class="especial-left">
+        <span class="eyebrow">Hoy en Casa Vieja</span>
+        <h3>Happy Hour 🥂</h3>
+        <p>Tragos de aguardiente y ron a precio especial de lunes a jueves, de 6 pm a 9 pm. El ambiente ya está listo — ¿vos?</p>
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span>Abierto · Cierra a la 1:00 a.m.</span>
+        </div>
+      </div>
+      <div class="especial-right">
+        <div class="especial-price">$5.000</div>
+        <div class="especial-price-label">Trago aguardiente / ron</div>
+        <a href="https://wa.me/573XXXXXXXXX?text=Hola!%20vi%20el%20Happy%20Hour%20en%20la%20página" target="_blank" class="btn-primary" style="margin-top:1.2rem;font-size:0.8rem;padding:0.6rem 1.3rem">
+          Preguntar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MENÚ ========== -->
+<section id="menu" class="reveal">
+  <div class="container">
+    <div class="menu-header-row">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Lo que servimos</span>
+        <h2>Carta completa</h2>
+      </div>
+      <div class="menu-carry-note">Precios para consumo en el lugar.<br>Precio de llevar puede variar.</div>
+    </div>
+    <div class="menu-tabs" id="menuTabs">
+      <button class="tab active" data-cat="all">Todos</button>
+      <button class="tab" data-cat="licores">🥃 Licores</button>
+      <button class="tab" data-cat="tragos">🥂 Tragos</button>
+      <button class="tab" data-cat="cervezas">🍺 Cervezas</button>
+      <button class="tab" data-cat="cocteles">🍹 Cocteles & Jugos</button>
+      <button class="tab" data-cat="bebidas">🧃 Bebidas</button>
+      <button class="tab" data-cat="snacks">🍫 Snacks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <div class="menu-count" id="menuCount"></div>
+    <p class="menu-note">💡 <strong>¿Para llevar?</strong> Preguntanos por WhatsApp o directamente en barra. Algunos precios varían para pedidos para llevar.</p>
+  </div>
+</section>
+
+<!-- ========== AMBIENTE ========== -->
+<section id="ambiente" class="reveal">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">El ambiente</span>
+      <h2>Mirá cómo es<br>Casa Vieja</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-cell">
+        <div class="gal-bg gb1"></div>
+        <div class="gal-center-text">CV</div>
+        <span class="gal-label">La noche</span>
+      </div>
+      <div class="gal-cell">
+        <div class="gal-bg gb2"></div>
+        <span class="gal-label">La barra</span>
+      </div>
+      <div class="gal-cell">
+        <div class="gal-bg gb3"></div>
+        <span class="gal-label">Música en vivo</span>
+      </div>
+      <div class="gal-cell">
+        <div class="gal-bg gb4"></div>
+        <span class="gal-label">Licores</span>
+      </div>
+      <div class="gal-cell">
+        <div class="gal-bg gb5"></div>
+        <span class="gal-label">El corredor</span>
+      </div>
+      <div class="gal-cell">
+        <div class="gal-bg gb6"></div>
+        <span class="gal-label">Momentos</span>
+      </div>
+    </div>
+    <p class="gal-add-note">📸 ¿Viniste y tomaste fotos? Etiquétanos en Instagram y aparecés acá.</p>
+  </div>
+</section>
+
+<!-- ========== RULETA ========== -->
+<section id="ruleta" class="reveal">
+  <div class="container">
+    <div class="sec-head" style="text-align:center">
+      <span class="eyebrow">¿No sabés qué pedir?</span>
+      <h2>La Ruleta<br>del Bar</h2>
+      <p style="color:var(--text-m);margin-top:0.75rem;font-size:0.95rem;max-width:400px;margin-left:auto;margin-right:auto">Girala y la Casa te dice qué tomarte hoy. Sin pensarla tanto.</p>
+    </div>
+    <div class="ruleta-wrap">
+      <div class="ruleta-wheel-area">
+        <div class="ruleta-pointer"></div>
+        <canvas id="ruletaCanvas" width="300" height="300"></canvas>
+        <div class="ruleta-hub">🎲</div>
+      </div>
+      <button class="btn-spin" id="spinBtn" onclick="spinRuleta()">¡Girar la Ruleta!</button>
+      <div class="ruleta-result-area">
+        <div class="result-card" id="resultCard">
+          <div class="result-name" id="resultName"></div>
+          <div class="result-desc" id="resultDesc"></div>
+        </div>
+      </div>
+      <p class="ruleta-hint">Si no te convence, volvé a girar. La casa siempre tiene algo bueno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LOS DE SIEMPRE ========== -->
+<section id="siempre" class="reveal">
+  <div class="container">
+    <div class="siempre-inner">
+      <div class="siempre-text">
+        <span class="eyebrow">Solo para los que saben</span>
+        <h2>Para los<br>de siempre</h2>
+        <p>Si llegaste hasta acá en el teléfono, es porque seguramente ya conocés esta barra de memoria. Sabés cuál es la mesa del rincón, cuántas veces has pedido el mismo trago y qué canción es la primera que suena los viernes.</p>
+        <p>A ustedes — los clientes de siempre, los que mantienen viva a <em>la Casa</em> — les guardamos algo especial. La fachada puede ser vieja, pero la lealtad se paga.</p>
+        <div class="secret-box">
+          <p>🤫 Pedile al mesero el <strong>"saludo de la casa"</strong>. No va a creer que lo sabés.</p>
+        </div>
+        <div class="siempre-tags">
+          <span class="tag-v">Noche del viernes</span>
+          <span class="tag-v">Cliente habitual</span>
+          <span class="tag-v">Trato especial</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RESEÑAS ========== -->
+<section id="resenas" class="reveal">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Lo que dicen</span>
+      <h2>Reseñas Google Maps</h2>
+    </div>
+    <div class="resenas-grid">
+      <div class="resena-card">
+        <div class="resena-top">
+          <div class="avatar" style="background:rgba(232,160,32,0.12);color:var(--amber)">ER</div>
+          <div>
+            <div class="resena-name">Euliser Renteria</div>
+            <div class="resena-meta">Local Guide · 39 reseñas · 776 fotos</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="resena-body">"Un excelente lugar para un buen compartir."</p>
+        <div class="resena-tags">
+          <span class="rtag">+$100.000 / persona</span>
+          <span class="rtag">Hace 2 años</span>
+        </div>
+      </div>
+      <div class="resena-card">
+        <div class="resena-top">
+          <div class="avatar" style="background:rgba(139,53,204,0.12);color:var(--violet-l)">JB</div>
+          <div>
+            <div class="resena-name">Juangui Bedoya</div>
+            <div class="resena-meta">2 reseñas</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="resena-body">"Excelente servicio."</p>
+        <div class="resena-tags">
+          <span class="rtag">Hace 6 años</span>
+        </div>
+      </div>
+      <div class="resena-card">
+        <div class="resena-top">
+          <div class="avatar" style="background:rgba(200,64,122,0.12);color:var(--pink)">GR</div>
+          <div>
+            <div class="resena-name">Giovanny A. Ramírez</div>
+            <div class="resena-meta">Local Guide · 9 reseñas</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="resena-body">"Muchas gracias."</p>
+        <div class="resena-tags">
+          <span class="rtag">Comida ⭐5</span>
+          <span class="rtag">Servicio ⭐5</span>
+          <span class="rtag">Ambiente ⭐5</span>
+        </div>
+      </div>
+    </div>
+    <div class="resenas-cta">
+      <a href="https://maps.google.com/?q=Casa+Vieja+Restaurante+La+Ceja+Antioquia" target="_blank" class="btn-secondary">Ver todas en Google Maps ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CÓMO LLEGAR ========== -->
+<section id="llegar" class="reveal">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Ubícanos</span>
+      <h2>Cómo llegar</h2>
+    </div>
+    <div class="llegar-grid">
+      <div>
+        <div class="info-block">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Dirección</div>
+            <div class="info-val">La Ceja-Río Negro, La Ceja, Antioquia<br>Código Plus: <strong>3J57+9V</strong></div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Horario</div>
+            <div class="info-val">
+              <span style="color:var(--green)">● Abierto</span> hoy · Cierra a la 1:00 a.m.<br>
+              Lunes a Domingo
+            </div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">💬</div>
+          <div>
+            <div class="info-label">Contacto</div>
+            <div class="info-val"><a href="https://wa.me/573XXXXXXXXX" target="_blank">WhatsApp (reemplazar con número real)</a></div>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🍺</div>
+          <div>
+            <div class="info-label">Servicios</div>
+            <div class="info-val">Consumo en el lugar · Servicio a la mesa<br>Música en vivo · Bar completo · Sanitario</div>
+          </div>
+        </div>
+        <div class="rutas">
+          <div class="ruta-card">
+            <div class="ruta-city">La Ceja</div>
+            <div class="ruta-time">~5</div>
+            <div class="ruta-unit">min</div>
+          </div>
+          <div class="ruta-card">
+            <div class="ruta-city">Rionegro</div>
+            <div class="ruta-time">~15</div>
+            <div class="ruta-unit">min</div>
+          </div>
+          <div class="ruta-card">
+            <div class="ruta-city">Medellín</div>
+            <div class="ruta-time">~55</div>
+            <div class="ruta-unit">min</div>
+          </div>
+        </div>
+      </div>
+      <div class="mapa-wrap">
+        <iframe
+          src="https://maps.google.com/maps?q=3J57%2B9V+La+Ceja+Antioquia&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          title="Ubicación Casa Vieja"
+          allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="foot-logo">Casa Vieja</div>
+        <div class="foot-logo-sub">Restaurante y Paradero</div>
+        <p class="foot-about">Un lugar con historia entre La Ceja y Rionegro. Ambiente, música en vivo y los mejores licores del Oriente Antioqueño. Abierto hasta la 1 a.m.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="#nosotros">Nuestra historia</a></li>
+          <li><a href="#menu">Carta / Menú</a></li>
+          <li><a href="#ambiente">Ambiente</a></li>
+          <li><a href="#ruleta">La Ruleta</a></li>
+          <li><a href="#siempre">Los de Siempre</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Visita</h4>
+        <ul>
+          <li><a href="#llegar">Cómo llegar</a></li>
+          <li><a href="https://wa.me/573XXXXXXXXX" target="_blank">Reservar mesa</a></li>
+          <li><a href="#resenas">Reseñas Google</a></li>
+          <li><a href="menu.html" target="_blank">Menú imprimible</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-cr">© 2025 Casa Vieja · Restaurante y Paradero · La Ceja, Antioquia</p>
+      <div class="socials">
+        <a href="#" class="soc" aria-label="Instagram">IG</a>
+        <a href="#" class="soc" aria-label="TikTok">TK</a>
+        <a href="https://wa.me/573XXXXXXXXX" target="_blank" class="soc" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== WHATSAPP FLOTANTE ========== -->
+<a href="https://wa.me/573XXXXXXXXX?text=Hola!%20vi%20la%20página%20de%20Casa%20Vieja" target="_blank" id="wa-btn" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+/* ======================================================
+   DATOS DEL MENÚ — editar precios acá directamente
+====================================================== */
+const MENU = [
+  // LICORES
+  {name:'Aguardiente Litro',sub:'Antioqueño',price:'$95.000',carry:'$80.000',cat:'licores'},
+  {name:'Aguardiente Botella',sub:'Antioqueño',price:'$75.000',carry:'$65.000',cat:'licores'},
+  {name:'Aguardiente ½',sub:'Antioqueño',price:'$45.000',carry:'$38.000',cat:'licores'},
+  {name:'Aguardiente ¼',sub:'Antioqueño',price:'$33.000',carry:'$28.000',cat:'licores'},
+  {name:'Aguardiente Amarillo Real',sub:'',price:'$75.000',carry:'$65.000',cat:'licores'},
+  {name:'Aguardiente Real Premium',sub:'',price:'$110.000',carry:'$90.000',cat:'licores'},
+  {name:'Aguardiente Manzanares ½',sub:'',price:'$55.000',carry:'$45.000',cat:'licores'},
+  {name:'Aguardiente Manzanares Botella',sub:'',price:'$85.000',carry:'$65.000',cat:'licores'},
+  {name:'Ron Medellín ½',sub:'',price:'$48.000',carry:'$38.000',cat:'licores'},
+  {name:'Ron Medellín ¼',sub:'',price:'$33.000',carry:'$28.000',cat:'licores'},
+  {name:'Ron Medellín 29° ½',sub:'Licor de ron',price:'$45.000',carry:'$35.000',cat:'licores'},
+  {name:'Ron Caldas Litro',sub:'',price:'$110.000',carry:'$95.000',cat:'licores'},
+  {name:'Ron Caldas Botella',sub:'',price:'$95.000',carry:'$80.000',cat:'licores'},
+  {name:'Ron Caldas ½',sub:'',price:'$55.000',carry:'$48.000',cat:'licores'},
+  {name:'Ron Caldas ¼',sub:'',price:'$35.000',carry:'$25.000',cat:'licores'},
+  {name:'Ron Esencial Litro',sub:'',price:'$100.000',carry:'$85.000',cat:'licores'},
+  {name:'Ron Esencial ½',sub:'',price:'$50.000',carry:'$35.000',cat:'licores'},
+  {name:'Ron Esencial ¼',sub:'',price:'$33.000',carry:'$28.000',cat:'licores'},
+  {name:'Ron Carta de Oro 8 Años ½',sub:'Reserva especial',price:'$75.000',carry:'$62.000',cat:'licores'},
+  {name:'Brandy Domecq ½',sub:'',price:'$55.000',carry:'$45.000',cat:'licores'},
+  {name:'Baileys Botella',sub:'',price:'$120.000',carry:'$105.000',cat:'licores'},
+  {name:'Smirnoff Botella',sub:'Vodka',price:'$75.000',carry:'$65.000',cat:'licores'},
+  {name:'Smirnoff ½',sub:'Vodka',price:'$45.000',carry:'$38.000',cat:'licores'},
+  {name:"Buchanan's Botella",sub:'Whisky escocés',price:'$250.000',carry:'$220.000',cat:'licores'},
+  {name:'Old Parr Botella',sub:'Whisky escocés',price:'$240.000',carry:'$210.000',cat:'licores'},
+  {name:'Jägermeister',sub:'Licor herbal',price:'$160.000',carry:'$150.000',cat:'licores'},
+  {name:'Tequila Jimador Blanco',sub:'',price:'$150.000',carry:'$130.000',cat:'licores'},
+  {name:'Tequila Jose Cuervo',sub:'',price:'$135.000',carry:'$120.000',cat:'licores'},
+  {name:'JP Chenet Blanco',sub:'Vino blanco',price:'$98.000',carry:'$85.000',cat:'licores'},
+  {name:'JP Chenet Morado',sub:'Vino tinto',price:'$105.000',carry:'$95.000',cat:'licores'},
+  {name:'Vino Santa Helena / Gato Negro',sub:'',price:'$70.000',carry:'$60.000',cat:'licores'},
+  {name:'Vino Las Moras',sub:'',price:'$80.000',carry:'$70.000',cat:'licores'},
+  // TRAGOS
+  {name:'Trago Aguardiente',sub:'',price:'$5.000',carry:'',cat:'tragos'},
+  {name:'Trago Ron',sub:'',price:'$5.000',carry:'',cat:'tragos'},
+  {name:'Trago Brandy Domecq',sub:'',price:'$6.000',carry:'',cat:'tragos'},
+  {name:'Trago Whisky Old Parr',sub:'',price:'$12.000',carry:'',cat:'tragos'},
+  {name:"Trago Whisky Buchanan's",sub:'',price:'$14.000',carry:'',cat:'tragos'},
+  {name:'Trago Jägermeister',sub:'',price:'$11.000',carry:'',cat:'tragos'},
+  {name:'Trago Baileys',sub:'',price:'$10.500',carry:'',cat:'tragos'},
+  {name:'Trago Jose Cuervo',sub:'',price:'$10.500',carry:'',cat:'tragos'},
+  // CERVEZAS
+  {name:'Pilsen / Águila / Póker',sub:'Botella 33cl',price:'$6.000',carry:'$6.500',cat:'cervezas'},
+  {name:'Pilsen Lata',sub:'',price:'$6.000',carry:'',cat:'cervezas'},
+  {name:'Club Colombia Dorada / Roja',sub:'Botella 33cl',price:'$7.000',carry:'$7.500',cat:'cervezas'},
+  {name:'Club Colombia Lata 269ml',sub:'',price:'$6.000',carry:'',cat:'cervezas'},
+  {name:'Club Colombia Lata 330ml',sub:'',price:'$7.000',carry:'',cat:'cervezas'},
+  {name:'Cuates',sub:'',price:'$7.000',carry:'',cat:'cervezas'},
+  {name:"Red's Rose Lata",sub:'',price:'$7.000',carry:'',cat:'cervezas'},
+  {name:'Tres Cordilleras',sub:'Cerveza artesanal',price:'$9.000',carry:'',cat:'cervezas'},
+  {name:'Cola y Pola (Refajo)',sub:'',price:'$4.000',carry:'$4.500',cat:'cervezas'},
+  {name:'Cola y Pola Lata',sub:'',price:'$4.000',carry:'',cat:'cervezas'},
+  {name:'Costeñita',sub:'',price:'$4.000',carry:'$4.500',cat:'cervezas'},
+  {name:'Coronita',sub:'Corona mini',price:'$5.000',carry:'',cat:'cervezas'},
+  // COCTELES & JUGOS
+  {name:'Michelada Cerveza',sub:'Con limón y ají',price:'$8.000',carry:'',cat:'cocteles'},
+  {name:'Michelada Soda',sub:'Con soda',price:'$6.000',carry:'',cat:'cocteles'},
+  {name:'Limonada de Cereza',sub:'',price:'$8.000',carry:'',cat:'cocteles'},
+  {name:'Jugo Natural con Agua',sub:'Fruta de temporada',price:'$5.000',carry:'',cat:'cocteles'},
+  {name:'Jugo Natural con Leche',sub:'Fruta de temporada',price:'$6.000',carry:'',cat:'cocteles'},
+  {name:'Aromática Deshidratada',sub:'',price:'$6.000',carry:'',cat:'cocteles'},
+  {name:'Aromática Bolsa',sub:'',price:'$1.500',carry:'',cat:'cocteles'},
+  {name:'Tinto',sub:'Café negro',price:'$2.000',carry:'',cat:'cocteles'},
+  // BEBIDAS
+  {name:'Red Bull',sub:'Energizante',price:'$10.500',carry:'',cat:'bebidas'},
+  {name:'Electrolit',sub:'Hidratación',price:'$12.000',carry:'',cat:'bebidas'},
+  {name:'Hidra Tao',sub:'',price:'$10.000',carry:'',cat:'bebidas'},
+  {name:'Vive 100',sub:'',price:'$3.000',carry:'',cat:'bebidas'},
+  {name:'Gatorade',sub:'',price:'$6.000',carry:'',cat:'bebidas'},
+  {name:'Saviloe',sub:'',price:'$4.000',carry:'',cat:'bebidas'},
+  {name:'Agua 600ml',sub:'',price:'$4.000',carry:'',cat:'bebidas'},
+  {name:'Agua 300ml',sub:'',price:'$2.000',carry:'',cat:'bebidas'},
+  {name:'Gaseosa 250ml',sub:'',price:'$4.000',carry:'',cat:'bebidas'},
+  {name:'Gaseosa Litro ½',sub:'',price:'$12.000',carry:'',cat:'bebidas'},
+  // SNACKS & CIGARROS
+  {name:'Papas',sub:'Mecato',price:'$5.000',carry:'',cat:'snacks'},
+  {name:'Rosquitas',sub:'',price:'$4.000',carry:'',cat:'snacks'},
+  {name:'Detodito',sub:'',price:'$5.000',carry:'',cat:'snacks'},
+  {name:'Chocolatina Jumbo',sub:'',price:'$5.000',carry:'',cat:'snacks'},
+  {name:'Chocolatina Wafer Jet',sub:'',price:'$2.500',carry:'',cat:'snacks'},
+  {name:'Chocolatina Jet',sub:'',price:'$2.000',carry:'',cat:'snacks'},
+  {name:'Bonbonbun',sub:'',price:'$1.000',carry:'',cat:'snacks'},
+  {name:'Trident (5 unidades)',sub:'',price:'$3.000',carry:'',cat:'snacks'},
+  {name:'Trident (unidad)',sub:'',price:'$400',carry:'',cat:'snacks'},
+  {name:'Bonfiest',sub:'',price:'$6.000',carry:'',cat:'snacks'},
+  {name:'Sal de Frutas Lua',sub:'',price:'$5.000',carry:'',cat:'snacks'},
+  {name:'Alka-Seltzer',sub:'',price:'$5.000',carry:'',cat:'snacks'},
+  {name:'½ Marlboro Rojo / Fusión / Lucky',sub:'Cigarrillos',price:'$11.000',carry:'',cat:'snacks'},
+  {name:'½ Boston',sub:'Cigarrillos',price:'$9.000',carry:'',cat:'snacks'},
+];
+
+/* ======================================================
+   OPCIONES DE LA RULETA
+====================================================== */
+const RULETA = [
+  {name:'Trago de Aguardiente',desc:'El clásico del Oriente. Que empiecen los viernes.',color:'#E8A020'},
+  {name:'Michelada de Cereza',desc:'Fresca, dulce, diferente. Para los que saben.',color:'#D44E8A'},
+  {name:'Tres Cordilleras',desc:'La artesanal de la casa. Carácter antioqueño puro.',color:'#2A7A35'},
+  {name:'Trago de Baileys',desc:'Suave, cremoso, perfecto. Para cambiar el plan.',color:'#9B6B2A'},
+  {name:'Club Colombia Roja',desc:'Una fría bien servida. La de toda la vida.',color:'#CC3333'},
+  {name:'Limonada de Cereza',desc:'Si querés algo diferente. La casa la tiene.',color:'#CC4488'},
+  {name:'Trago de Jäger',desc:'Para los valientes. La noche apenas empieza.',color:'#2A502A'},
+  {name:'Trago de Ron',desc:'Caldas o Medellín. Tú decides, nosotros servimos.',color:'#8A5F10'},
+  {name:'Coronita',desc:'Pequeña pero con sabor. Para hacer tiempo.',color:'#C8A020'},
+  {name:'Trago de Whisky',desc:'Old Parr o Buchanan\'s. Para los que se lo merecen.',color:'#7A5530'},
+  {name:'Red Bull',desc:'Ponerle energía a la noche. Vamos, es tarde.',color:'#2244BB'},
+  {name:'Refajo (Cola y Pola)',desc:'El combo paisa de toda la vida. Sin explicación.',color:'#AA2222'},
+];
+
+/* ======================================================
+   PARTÍCULAS (HERO — EFECTO LUCES DISCO)
+====================================================== */
+(function(){
+  const cv = document.getElementById('particles');
+  const ctx = cv.getContext('2d');
+  const COLORS = ['#E8A020','#D44E8A','#8B35CC','#F5C04A','#B268E8','#C8407A','#F0EDE8','#3090D8'];
+  let pts = [];
+
+  function resize(){
+    cv.width = window.innerWidth;
+    cv.height = window.innerHeight;
+  }
+
+  function mk(){
+    return {
+      x: Math.random()*cv.width,
+      y: cv.height + Math.random()*80,
+      r: Math.random()*3.5 + 0.8,
+      c: COLORS[Math.floor(Math.random()*COLORS.length)],
+      vy: Math.random()*0.65 + 0.18,
+      vx: (Math.random()-0.5)*0.45,
+      a: Math.random()*0.55 + 0.12,
+      phase: Math.random()*Math.PI*2,
+      spd: Math.random()*0.018 + 0.005,
+    };
+  }
+
+  function init(){
+    resize();
+    pts = Array.from({length:90}, mk);
+    pts.forEach(p=>{ p.y = Math.random()*cv.height; });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach((p,i)=>{
+      p.y -= p.vy;
+      p.x += p.vx;
+      p.phase += p.spd;
+      const alpha = p.a*(0.45+0.55*Math.sin(p.phase));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = alpha;
+      ctx.fill();
+      if(p.y < -8) pts[i] = mk();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize, {passive:true});
+  init(); draw();
+})();
+
+/* ======================================================
+   DISCO SPOTS (VISUAL NOSOTROS)
+====================================================== */
+(function(){
+  const c = document.getElementById('disco-spots');
+  if(!c) return;
+  const COLS = ['#E8A020','#D44E8A','#8B35CC','#F5C04A','#22C55E','#38A8E0','#F0EDE8'];
+  const SZ = [6,10,7,12,8,14,6,9,11,7];
+  for(let i=0;i<30;i++){
+    const d = document.createElement('div');
+    d.className = 'disco-spot';
+    const sz = SZ[i%SZ.length];
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*90}%;top:${Math.random()*90}%;background:${COLS[i%COLS.length]};animation-delay:${(Math.random()*4).toFixed(1)}s;animation-duration:${(3.5+Math.random()*3).toFixed(1)}s;`;
+    c.appendChild(d);
+  }
+})();
+
+/* ======================================================
+   MENÚ — RENDER Y FILTROS
+====================================================== */
+function renderMenu(cat){
+  const grid = document.getElementById('menuGrid');
+  const count = document.getElementById('menuCount');
+  const items = cat==='all' ? MENU : MENU.filter(i=>i.cat===cat);
+  grid.innerHTML = items.map(item=>`
+    <div class="menu-card">
+      <div>
+        <div class="mc-name">${item.name}</div>
+        ${item.sub?`<div class="mc-sub">${item.sub}</div>`:''}
+      </div>
+      <div class="mc-prices">
+        <div class="mc-price">${item.price}</div>
+        ${item.carry?`<div class="mc-carry">Llevar: ${item.carry}</div>`:''}
+      </div>
+    </div>`).join('');
+  count.textContent = `Mostrando ${items.length} producto${items.length!==1?'s':''} · Todos los precios en COP`;
+}
+
+document.getElementById('menuTabs').addEventListener('click',function(e){
+  const t = e.target.closest('.tab');
+  if(!t) return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  renderMenu(t.dataset.cat);
+});
+
+renderMenu('all');
+
+/* ======================================================
+   RULETA DEL BAR
+====================================================== */
+let spinning = false;
+let currentAngle = 0;
+
+function drawWheel(){
+  const cv = document.getElementById('ruletaCanvas');
+  const ctx = cv.getContext('2d');
+  const cx=150, cy=150, r=148;
+  const n = RULETA.length;
+  const seg = (2*Math.PI)/n;
+
+  ctx.clearRect(0,0,300,300);
+
+  RULETA.forEach((opt,i)=>{
+    const sa = i*seg - Math.PI/2;
+    const ea = sa+seg;
+
+    // Segment
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,sa,ea);
+    ctx.closePath();
+    ctx.fillStyle = i%2===0 ? '#171210' : '#201A14';
+    ctx.fill();
+    ctx.strokeStyle = '#2A2218';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    // Color accent arc near edge
+    const mid = sa+seg/2;
+    ctx.beginPath();
+    ctx.arc(cx,cy,r-8,mid-seg*0.35,mid+seg*0.35);
+    ctx.strokeStyle = opt.color;
+    ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.75;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Label
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(mid);
+    ctx.textAlign='right';
+    ctx.fillStyle='rgba(148,143,138,0.9)';
+    ctx.font='500 8.5px "DM Sans",sans-serif';
+    const lbl = opt.name.length>17 ? opt.name.slice(0,15)+'…' : opt.name;
+    ctx.fillText(lbl, r-20, 3);
+    ctx.restore();
+  });
+
+  // Outer ring
+  ctx.beginPath();
+  ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.strokeStyle='rgba(232,160,32,0.18)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+}
+
+drawWheel();
+
+function spinRuleta(){
+  if(spinning) return;
+  spinning=true;
+  const btn = document.getElementById('spinBtn');
+  btn.disabled=true;
+  document.getElementById('resultCard').classList.remove('show');
+
+  const n = RULETA.length;
+  const segDeg = 360/n;
+  const target = Math.floor(Math.random()*n);
+  const spins = 5 + Math.floor(Math.random()*4);
+
+  // Accurate landing calculation
+  const desiredMod = ((345 - target*segDeg) % 360 + 360) % 360;
+  const existingMod = ((currentAngle % 360) + 360) % 360;
+  let delta = desiredMod - existingMod;
+  if(delta < 30) delta += 360;
+  currentAngle += spins*360 + delta;
+
+  const cv = document.getElementById('ruletaCanvas');
+  cv.style.transition = 'transform 4.2s cubic-bezier(0.17,0.84,0.3,1)';
+  cv.style.transform = `rotate(${currentAngle}deg)`;
+
+  setTimeout(()=>{
+    spinning=false;
+    btn.disabled=false;
+    const res = RULETA[target];
+    document.getElementById('resultName').textContent = res.name;
+    document.getElementById('resultDesc').textContent = res.desc;
+    document.getElementById('resultCard').classList.add('show');
+  }, 4400);
+}
+
+/* ======================================================
+   NAVBAR SCROLL
+====================================================== */
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 55);
+},{passive:true});
+
+/* ======================================================
+   SCROLL REVEAL
+====================================================== */
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ======================================================
+   MOBILE MENU
+====================================================== */
+function openMobile(){ document.getElementById('mobile-menu').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobile(){ document.getElementById('mobile-menu').classList.remove('open'); document.body.style.overflow=''; }
+</script>
+</body>
+</html>
